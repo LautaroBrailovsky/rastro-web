@@ -1,4 +1,4 @@
-// Cómo llegan los datos (de momento, de db.json)
+// Cómo usa los datos la web. La API devuelve "_id": api.ts lo cambia a "id"
 
 export type ListingStatus = "AVAILABLE" | "RESERVED" | "SOLD";
 export type OfferStatus = "PENDING" | "ACCEPTED" | "REJECTED";
@@ -22,8 +22,15 @@ export type Listing = ListingSummary & {
   attributes: Record<string, string | number>;
 };
 
-// Un anuncio nuevo: todo menos el id, que lo pone json-server
-export type NewListing = Omit<Listing, "id">;
+// Lo que espera POST /listings. El estado, las visitas, la fecha y el vendedor los pone la API
+export type NewListing = {
+  title: string;
+  description: string;
+  price: number;
+  category: string;
+  city: string;
+  sellerId: string;
+};
 
 export type Offer = {
   id: string;
@@ -34,8 +41,12 @@ export type Offer = {
   buyer: { id: string; name: string };
 };
 
-// json-server guarda lo que le mandes: hay que mandarlo todo
-export type NewOffer = Omit<Offer, "id">;
+// Lo que espera POST /offers. El estado, la fecha y el nombre del comprador los pone la API
+export type NewOffer = {
+  listingId: string;
+  buyerId: string;
+  amount: number;
+};
 
 // Los filtros del listado. Todos opcionales
 export type ListingFilters = {
