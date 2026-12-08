@@ -1,5 +1,5 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import type { Listing, ListingFilters, ListingSummary, Offer } from "./types";
+import type { Listing, ListingFilters, ListingSummary, NewListing, NewOffer, Offer } from "./types";
 
 export const api = createApi({
   reducerPath: "api",
@@ -31,7 +31,25 @@ export const api = createApi({
       }),
       providesTags: ["Offer"],
     }),
+
+    // POST /offers. json-server guarda lo que le mandes
+    createOffer: builder.mutation<Offer, NewOffer>({
+      query: (newOffer) => ({ url: "/offers", method: "POST", body: newOffer }),
+      invalidatesTags: ["Offer"], // las listas de ofertas están viejas: se vuelven a pedir
+    }),
+
+    // POST /listings
+    createListing: builder.mutation<Listing, NewListing>({
+      query: (newListing) => ({ url: "/listings", method: "POST", body: newListing }),
+      invalidatesTags: ["Listing"],
+    }),
   }),
 });
 
-export const { useGetListingsQuery, useGetListingQuery, useGetOffersQuery } = api;
+export const {
+  useGetListingsQuery,
+  useGetListingQuery,
+  useGetOffersQuery,
+  useCreateOfferMutation,
+  useCreateListingMutation,
+} = api;
