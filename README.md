@@ -2,6 +2,11 @@
 
 La web de Rastro, la app de compraventa de segunda mano, hecha con React + TypeScript (Vite), Redux Toolkit (RTK Query), React Router y React Hook Form + Zod.
 
+- Web (Netlify): https://rastro-lautarobrailovsky.netlify.app
+- API (Render): https://api-rastro-lautarobrailovsky.onrender.com/api
+
+La API está en el plan gratis de Render: si lleva un rato sin usarse, la primera petición tarda un poco.
+
 ## Cómo arrancarla
 
 ```bash
