@@ -44,17 +44,27 @@ El usuario actual se elige en el desplegable **Soy** de la cabecera y se guarda 
 
 ## Capturas
 
-**Listado filtrado por Móviles**
+Hechas en la web publicada en Netlify.
+
+**Listado filtrado por Móviles hasta 200 €**
 
 ![Listado](docs/listado.jpg)
 
-**Ficha de un anuncio de otra persona: formulario de oferta**
+**Ficha como comprador (Sara López): formulario de oferta**
 
-![Ficha](docs/ficha.jpg)
+![Ficha como comprador](docs/ficha-comprador.jpg)
 
-**Ficha de un anuncio propio: panel del vendedor**
+**Ficha como vendedor (Luis Martín): cambiar precio y borrar**
 
-![Panel del vendedor](docs/panel-vendedor.jpg)
+![Ficha como vendedor](docs/ficha-vendedor.jpg)
+
+**Publicar un anuncio (Hugo Sanz)**
+
+![Publicar](docs/publicar.jpg)
+
+**El anuncio publicado sale el primero del listado**
+
+![Anuncio publicado](docs/anuncio-publicado.jpg)
 
 ## Scripts
 
