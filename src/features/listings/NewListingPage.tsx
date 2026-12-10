@@ -34,16 +34,9 @@ export function NewListingPage() {
   async function onSubmit(data: ListingForm) {
     setApiError(null);
     try {
-      // json-server guarda lo que le mandes: el resto de campos los ponemos nosotros
-      const created = await createListing({
-        ...data,
-        status: "AVAILABLE",
-        views: 0,
-        publishedAt: new Date().toISOString(),
-        seller: user,
-        attributes: {},
-      }).unwrap();
-      navigate(`/listings/${created.id}`); // json-server le ha puesto el id
+      // La API pone el resto (estado, visitas, fecha y el nombre del vendedor)
+      const created = await createListing({ ...data, sellerId: user.id }).unwrap();
+      navigate(`/listings/${created.id}`); // la API le ha puesto el id
     } catch (error) {
       setApiError(getErrorMessage(error));
     }
