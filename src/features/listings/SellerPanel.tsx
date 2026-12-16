@@ -29,8 +29,14 @@ export function SellerPanel({ listing }: SellerPanelProps) {
   }
 
   async function remove() {
-    await deleteListing(listing.id).unwrap();
-    navigate("/");
+    setError(null);
+    // Como en savePrice: si la API falla, unwrap() lanza y aquí enseñamos el mensaje
+    try {
+      await deleteListing(listing.id).unwrap();
+      navigate("/");
+    } catch (e) {
+      setError(getErrorMessage(e));
+    }
   }
 
   return (
